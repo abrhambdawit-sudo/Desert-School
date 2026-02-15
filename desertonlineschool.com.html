@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desert Online School | G8 Exam Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #d4a373;
+            --dark-color: #1d3557;
+            --accent: #e9edc6;
+            --danger: #e63946;
+            --success: #2a9d8f;
+            --insta: #E1306C;
+            --twitter: #1DA1F2;
+        }
+
+        /* --- OPENING ANIMATION STYLES --- */
+        #loader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--dark-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+        .loader-content { text-align: center; color: white; animation: zoomIn 1.5s infinite alternate; }
+        .loader-logo { font-size: 4rem; margin-bottom: 10px; }
+        .loader-text { font-size: 2rem; font-weight: bold; letter-spacing: 5px; color: var(--primary-color); }
+        
+        @keyframes zoomIn { from { transform: scale(0.9); opacity: 0.7; } to { transform: scale(1.1); opacity: 1; } }
+        .hidden-loader { opacity: 0; visibility: hidden; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fefae0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            border-bottom: 6px solid var(--primary-color);
+        }
+
+        /* --- UPDATED ABOUT US SECTION --- */
+        .about-us-container {
+            background: #fff;
+            max-width: 800px;
+            margin: 1.5rem auto;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .developer-info {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .social-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .social-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px; /* Medium size */
+            height: 45px;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-box span { display: none; }
+        .bg-telegram { background: #0088cc; }
+        .bg-tiktok { background: #000000; }
+        .bg-facebook { background: #1877F2; }
+        .bg-youtube { background: #FF0000; }
+        .bg-instagram { background: var(--insta); }
+        .bg-twitter { background: var(--twitter); }
+
+        .container { flex: 1; max-width: 900px; margin: 2rem auto; padding: 0 1rem; width: 100%; }
+        .card { background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); text-align: center; display: none; }
+        .active { display: block; animation: slideUp 0.5s ease-out; }
+        
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 2rem; }
+        .btn { background-color: var(--primary-color); color: white; border: none; padding: 1.2rem; border-radius: 12px; cursor: pointer; font-size: 1.1rem; font-weight: bold; transition: 0.2s; box-shadow: 0 5px 0 #bc8a5f; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #bc8a5f; }
+
+        .timer-badge { background: var(--dark-color); color: var(--accent); padding: 10px 25px; border-radius: 50px; font-weight: bold; font-size: 1.2rem; margin-bottom: 1.5rem; display: inline-block; }
+        .question-item { text-align: left; background: #fafafa; border: 1px solid #eee; padding: 20px; margin-bottom: 1.5rem; border-radius: 15px; border-left: 5px solid var(--primary-color); }
+        .option-label { display: block; padding: 12px; margin: 8px 0; background: white; border: 2px solid #eee; border-radius: 10px; cursor: pointer; }
+        
+        footer { background-color: var(--dark-color); color: white; text-align: center; padding: 2.5rem; margin-top: 3rem; border-top: 5px solid var(--primary-color); }
+    </style>
+</head>
+<body>
+
+<div id="loader">
+    <div class="loader-content">
+        <div class="loader-logo">🏜️</div>
+        <div class="loader-text">DESERT ONLINE SCHOOL</div>
+    </div>
+</div>
+
+<header>
+    <h1>🏜️ DESERT ONLINE SCHOOL</h1>
+    <p>Official Grade 8 National Examination Training (2026)</p>
+</header>
+
+<div class="about-us-container">
+    <div class="developer-info">
+        <h3 style="margin-top:0">About Us</h3>
+        Developed By:<br>
+        <strong>Natnael Altaseb & Yohannes Demisse</strong><br><br>
+        📞 Phone Number: +251 960 794 148 / +251 951 235 055
+    </div>
+    
+    <p style="margin-bottom:5px; font-weight:bold; font-size:0.9rem;">JOIN US:</p>
+    <div class="social-grid">
+        <a href="https://t.me/desertonlineschool" class="social-box bg-telegram"><i class="fab fa-telegram"></i></a>
+        <a href="https://tiktok.com/@desertonlineschool" class="social-box bg-tiktok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://instagram.com/desertonlineschool" class="social-box bg-instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://facebook.com/desertonlineschool" class="social-box bg-facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://youtube.com/@desertonlineschool" class="social-box bg-youtube"><i class="fab fa-youtube"></i></a>
+        <a href="https://twitter.com/desertonlineonline" class="social-box bg-twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+</div>
+
+<div class="container">
+    <div id="step-enter" class="card active">
+        <h2 style="font-size: 2rem;">Welcome to the Platform</h2>
+        <p>Prepare for your Grade 8 National Exams with our specialized training modules.</p>
+        <button class="btn" style="width: 100%; max-width: 300px; margin-top: 20px; background: var(--success); box-shadow: 0 5px 0 #1f7a6f;" onclick="showSubjects()">Enter To the quiz</button>
+    </div>
+
+    <div id="step-subject" class="card">
+        <h2>Select Your Exam</h2>
+        <div class="btn-grid">
+            <button class="btn" onclick="pickSubject('Maths')">Mathematics</button>
+            <button class="btn" onclick="pickSubject('English')">English Language</button>
+            <button class="btn" onclick="pickSubject('Science')">General Science</button>
+            <button class="btn" onclick="pickSubject('Social')">Social Studies</button>
+            <button class="btn" onclick="pickSubject('Citizenship')">Citizenship</button>
+        </div>
+    </div>
+
+    <div id="step-tier" class="card">
+        <h2 id="tier-title">Select Mode</h2>
+        <div class="btn-grid">
+            <button class="btn" onclick="startQuiz(10, 10)">STANDARD (10 Questions)</button>
+            <button class="btn" onclick="startQuiz(20, 20)">HEROIC (20 Questions)</button>
+        </div>
+        <br><br>
+        <button onclick="showSubjects()" style="background:none; border:none; cursor:pointer; font-weight:bold; color:var(--dark-color)">← Go Back</button>
+    </div>
+
+    <div id="step-quiz" class="card">
+        <div id="timer" class="timer-badge">⏱️ 00:00</div>
+        <form id="quiz-form">
+            <div id="questions-area"></div>
+            <button type="button" class="btn" style="background:var(--success); width:100%; box-shadow: 0 5px 0 #1f7a6f" onclick="finishQuiz()">SUBMIT ANSWERS</button>
+        </form>
+    </div>
+
+    <div id="step-result" class="card">
+        <h2>Result Analysis</h2>
+        <h1 id="score-display" style="font-size: 4rem; color: var(--success);">0/0</h1>
+        <p id="result-text" style="font-weight:bold; font-size:1.2rem"></p>
+        <button class="btn" onclick="location.reload()">Back to Menu</button>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Desert Online School</p>
+</footer>
+
+<script>
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            document.getElementById('loader').classList.add('hidden-loader');
+        }, 2000);
+    });
+
+    function showSubjects() {
+        document.getElementById('step-enter').classList.remove('active');
+        document.getElementById('step-subject').classList.add('active');
+    }
+
+    const questions = {
+        'Maths': [
+            { q: "Find x: 4x - 8 = 12", a: ["2", "5", "8", "4"], c: 1 },
+            { q: "Square root of 144?", a: ["10", "12", "14", "16"], c: 1 },
+            { q: "Right triangle legs 3 and 4. Hypotenuse?", a: ["5", "6", "7", "10"], c: 0 },
+            { q: "30% of 300?", a: ["30", "60", "90", "120"], c: 2 },
+            { q: "Simplify: 2(x + 5) + 3x", a: ["5x + 5", "5x + 10", "2x + 10", "3x + 10"], c: 1 },
+            { q: "Area of circle radius 7 (π=22/7)?", a: ["44", "154", "49", "14"], c: 1 },
+            { q: "6 squared (6²)?", a: ["12", "36", "64", "24"], c: 1 },
+            { q: "x = 4, find 3x - 2", a: ["10", "14", "12", "8"], c: 0 },
+            { q: "Degrees in a triangle?", a: ["90", "180", "360", "270"], c: 1 },
+            { q: "Identify a prime number:", a: ["9", "15", "19", "21"], c: 2 },
+            { q: "Solve: 3/4 + 1/4", a: ["1/2", "1", "4/8", "2"], c: 1 },
+            { q: "LCM of 4 and 10?", a: ["40", "20", "10", "14"], c: 1 },
+            { q: "Volume of cube side 2cm?", a: ["4", "8", "12", "16"], c: 1 },
+            { q: "Angle greater than 90 but less than 180?", a: ["Acute", "Obtuse", "Right", "Reflex"], c: 1 },
+            { q: "Additive inverse of -5?", a: ["5", "-5", "0", "1"], c: 0 },
+            { q: "Sum of angles in a rectangle?", a: ["180", "360", "90", "540"], c: 1 },
+            { q: "Find y: y/5 = 10", a: ["2", "15", "50", "25"], c: 2 },
+            { q: "Mean of 10, 20, 30?", a: ["10", "15", "20", "25"], c: 2 },
+            { q: "Standard form of 5000?", a: ["5x10²", "5x10³", "5x10⁴", "50x10²"], c: 1 },
+            { q: "Total faces of a cube?", a: ["4", "6", "8", "12"], c: 1 }
+        ],
+        'English': [
+            { q: "Synonym of 'Huge'?", a: ["Tiny", "Large", "Fast", "Smart"], c: 1 },
+            { q: "I ___ to the market yesterday.", a: ["go", "goes", "went", "going"], c: 2 },
+            { q: "Which is a noun?", a: ["Run", "Quickly", "Ethiopia", "Blue"], c: 2 },
+            { q: "Opposite of 'Success'?", a: ["Win", "Victory", "Failure", "Happy"], c: 2 },
+            { q: "She is the ___ runner in the race.", a: ["fast", "faster", "fastest", "more fast"], c: 2 },
+            { q: "Correct spelling?", a: ["Recieve", "Receive", "Receve", "Riceve"], c: 1 },
+            { q: "Plural of 'Man'?", a: ["Mans", "Mens", "Men", "Manes"], c: 2 },
+            { q: "The pen is ___ the desk.", a: ["at", "on", "to", "by"], c: 1 },
+            { q: "___ you speak English?", a: ["Does", "Is", "Do", "Are"], c: 2 },
+            { q: "A person who flies a plane:", a: ["Doctor", "Pilot", "Driver", "Farmer"], c: 1 },
+            { q: "Antonym of 'Hot'?", a: ["Warm", "Cold", "Burning", "Fire"], c: 1 },
+            { q: "She ___ reading a book.", a: ["am", "is", "are", "be"], c: 1 },
+            { q: "Identify the verb:", a: ["Apple", "Eat", "Red", "Beautifully"], c: 1 },
+            { q: "Past tense of 'Write'?", a: ["Writes", "Written", "Wrote", "Writing"], c: 2 },
+            { q: "I have ___ orange.", a: ["a", "an", "the", "some"], c: 1 },
+            { q: "They ___ my friends.", a: ["is", "am", "are", "was"], c: 2 },
+            { q: "Which is a pronoun?", a: ["Boy", "He", "School", "Jump"], c: 1 },
+            { q: "The cat is ___ the bed.", a: ["under", "between", "among", "for"], c: 0 },
+            { q: "Opposite of 'Old'?", a: ["Ancient", "Young", "Aged", "Mature"], c: 1 },
+            { q: "He is afraid ___ spiders.", a: ["with", "of", "to", "at"], c: 1 }
+        ],
+        'Science': [
+            { q: "Unit of Force?", a: ["Joule", "Watt", "Newton", "Pascal"], c: 2 },
+            { q: "Gas we breathe out?", a: ["Oxygen", "CO2", "Nitrogen", "Hydrogen"], c: 1 },
+            { q: "Boiling point of water?", a: ["0°C", "100°C", "50°C", "200°C"], c: 1 },
+            { q: "Hottest planet?", a: ["Mercury", "Venus", "Mars", "Jupiter"], c: 1 },
+            { q: "Part of cell that makes energy?", a: ["Nucleus", "Mitochondria", "Wall", "Cytoplasm"], c: 1 },
+            { q: "Normal human body temp?", a: ["37°C", "45°C", "20°C", "100°C"], c: 0 },
+            { q: "Largest planet?", a: ["Earth", "Saturn", "Jupiter", "Neptune"], c: 2 },
+            { q: "Chemical symbol for Water?", a: ["CO2", "H2O", "O2", "NaCl"], c: 1 },
+            { q: "Human organ for pumping blood?", a: ["Lungs", "Liver", "Heart", "Brain"], c: 2 },
+            { q: "Plants make food through:", a: ["Respiration", "Photosynthesis", "Digestion", "Osmosis"], c: 1 },
+            { q: "Smallest unit of life?", a: ["Atom", "Cell", "Tissue", "Organ"], c: 1 },
+            { q: "Which gas is 78% of air?", a: ["Oxygen", "Nitrogen", "CO2", "Argon"], c: 1 },
+            { q: "Process of liquid turning to gas:", a: ["Freezing", "Melting", "Evaporation", "Condensation"], c: 2 },
+            { q: "Gravity was discovered by:", a: ["Einstein", "Newton", "Galileo", "Tesla"], c: 1 },
+            { q: "How many bones in adult body?", a: ["106", "206", "306", "406"], c: 1 },
+            { q: "Energy from the Sun is:", a: ["Nuclear", "Solar", "Wind", "Tidal"], c: 1 },
+            { q: "Metal liquid at room temp?", a: ["Iron", "Mercury", "Gold", "Copper"], c: 1 },
+            { q: "pH of acid is:", a: ["Above 7", "Exactly 7", "Below 7", "14"], c: 2 },
+            { q: "Instrument for temperature:", a: ["Barometer", "Thermometer", "Ammeter", "Voltmeter"], c: 1 },
+            { q: "Outer layer of Earth?", a: ["Core", "Mantle", "Crust", "Atmosphere"], c: 2 }
+        ],
+        'Social': [
+            { q: "Longest river in the world?", a: ["Amazon", "Nile", "Mississippi", "Yangtze"], c: 1 },
+            { q: "Capital of Ethiopia?", a: ["Gondar", "Addis Ababa", "Jimma", "Harar"], c: 1 },
+            { q: "Continent with the most countries?", a: ["Asia", "Africa", "Europe", "America"], c: 1 },
+            { q: "Highest mountain in Africa?", a: ["Ras Dashen", "Kenya", "Kilimanjaro", "Everest"], c: 2 },
+            { q: "Currency of Ethiopia?", a: ["Dollar", "Birr", "Shilling", "Pound"], c: 1 },
+            { q: "Which country was never colonized?", a: ["Kenya", "Sudan", "Ethiopia", "Egypt"], c: 2 },
+            { q: "Largest ocean?", a: ["Atlantic", "Pacific", "Indian", "Arctic"], c: 1 },
+            { q: "Ethiopia's main export?", a: ["Gold", "Tea", "Coffee", "Oil"], c: 2 },
+            { q: "Ancient civilization near Nile?", a: ["Romans", "Greeks", "Egyptians", "Aztecs"], c: 2 },
+            { q: "Number of continents?", a: ["5", "6", "7", "8"], c: 2 },
+            { q: "World's largest desert?", a: ["Gobi", "Sahara", "Kalahari", "Namib"], c: 1 },
+            { q: "Capital of France?", a: ["Berlin", "London", "Paris", "Rome"], c: 2 },
+            { q: "First Ethiopian Emperor?", a: ["Haile Selassie", "Menelik II", "Theodore II", "Menelik I"], c: 3 },
+            { q: "Smallest continent?", a: ["Europe", "Africa", "Australia", "Antarctica"], c: 2 },
+            { q: "Blue Nile joins White Nile in:", a: ["Ethiopia", "Sudan", "Egypt", "Uganda"], c: 1 },
+            { q: "Landlocked country?", a: ["Kenya", "Ethiopia", "Somalia", "Sudan"], c: 1 },
+            { q: "Coldest continent?", a: ["Europe", "Antarctica", "Asia", "America"], c: 1 },
+            { q: "Red Sea is to the ___ of Ethiopia.", a: ["South", "North-East", "West", "North"], c: 1 },
+            { q: "Origin of Blue Nile?", a: ["Lake Tana", "Lake Abaya", "Lake Victoria", "Lake Turkana"], c: 0 },
+            { q: "Current year (AD)?", a: ["2024", "2025", "2026", "2027"], c: 2 }
+        ],
+        'Citizenship': [
+            { q: "Voting age in Ethiopia?", a: ["16", "18", "21", "25"], c: 1 },
+            { q: "Flag color (Middle)?", a: ["Green", "Yellow", "Red", "Blue"], c: 1 },
+            { q: "Respecting the law is a:", a: ["Right", "Duty", "Choice", "Option"], c: 1 },
+            { q: "Supreme Law of Ethiopia?", a: ["Police", "Constitution", "Court", "Government"], c: 1 },
+            { q: "A good citizen is:", a: ["Lazy", "Honest", "Criminal", "Greedy"], c: 1 },
+            { q: "Who is head of Gov?", a: ["King", "Prime Minister", "Chief", "President"], c: 1 },
+            { q: "Equality means:", a: ["Partiality", "Fairness for all", "Unfairness", "Rich power"], c: 1 },
+            { q: "A child's right?", a: ["Child Labor", "Education", "No Food", "No Home"], c: 1 },
+            { q: "Taxes build:", a: ["Private shops", "Public roads", "Rich houses", "None"], c: 1 },
+            { q: "Unity means:", a: ["Fighting", "Working together", "Division", "Hatred"], c: 1 },
+            { q: "Court's role?", a: ["Make law", "Interpret law", "Break law", "Sell law"], c: 1 },
+            { q: "Human rights are for:", a: ["Rich", "Poor", "Everyone", "Adults"], c: 2 },
+            { q: "Peace brings:", a: ["War", "Development", "Fear", "Poverty"], c: 1 },
+            { q: "Tolerance means:", a: ["Respecting others", "Hating others", "Ignoring law", "Fighting"], c: 0 },
+            { q: "Public property is for:", a: ["Leaders", "Everyone", "Police", "Rich"], c: 1 },
+            { q: "Patriotism means:", a: ["Loving country", "Hating country", "Leaving country", "Nothing"], c: 0 },
+            { q: "Democracy is power of:", a: ["The rich", "The people", "The king", "The army"], c: 1 },
+            { q: "Helping others is a:", a: ["Crime", "Social Duty", "Waste", "Mistake"], c: 1 },
+            { q: "National anthem represents:", a: ["Unity", "War", "One person", "Music only"], c: 0 },
+            { q: "Environment protection is:", a: ["Optional", "Mandatory", "Boring", "Impossible"], c: 1 }
+        ]
+    };
+
+    let selectedSubject = "";
+    let timeLeft = 0;
+    let timerInterval;
+ 
+
+    function pickSubject(sub) {
+        selectedSubject = sub;
+        document.getElementById('step-subject').classList.remove('active');
+        document.getElementById('step-tier').classList.add('active');
+        document.getElementById('tier-title').innerText = sub + " Examination";
+    }
+
+    function startQuiz(qCount, mins) {
+        let allSubjectQuestions = [...questions[selectedSubject]];
+        for (let i = allSubjectQuestions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [allSubjectQuestions[i], allSubjectQuestions[j]] = [allSubjectQuestions[j], allSubjectQuestions[i]];
+        }
+        let finalQuestions = allSubjectQuestions.slice(0, qCount);
+        document.getElementById('step-tier').classList.remove('active');
+        document.getElementById('step-quiz').classList.add('active');
+        timeLeft = mins * 60;
+        startTimer();
+        const area = document.getElementById('questions-area');
+        area.innerHTML = "";
+        finalQuestions.forEach((qData, i) => {
+            area.innerHTML += `
+                <div class="question-item">
+                    <p><strong>Q${i+1}:</strong> ${qData.q}</p>
+                    ${qData.a.map((opt, index) => `
+                        <label class="option-label">
+                            <input type="radio" name="q${i}" value="${index === qData.c ? '1' : '0'}"> ${opt}
+                        </label>
+                    `).join('')}
+                </div>`;
+        });
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            let m = Math.floor(timeLeft / 60), s = timeLeft % 60;
+            document.getElementById('timer').innerText = `⏱️ ${m}:${s < 10 ? '0'+s : s}`;
+            if (timeLeft-- <= 0) finishQuiz();
+        }, 1000);
+    }
+
+    function finishQuiz() {
+        clearInterval(timerInterval);
+        const form = document.getElementById('quiz-form');
+        const formData = new FormData(form);
+        let score = 0;
+        for(let value of formData.values()) score += parseInt(value);
+        const total = document.querySelectorAll('.question-item').length;
+        document.getElementById('step-quiz').classList.remove('active');
+        document.getElementById('step-result').classList.add('active');
+        document.getElementById('score-display').innerText = `${score} / ${total}`;
+        let percent = (score/total) * 100;
+        if(percent >= 80) document.getElementById('result-text').innerText = "Excellent! You are ready for the National Exam!";
+        else if(percent >= 50) document.getElementById('result-text').innerText = "Good job! You passed.";
+        else document.getElementById('result-text').innerText = "Please review your lessons and try again.";
+    }
+</script>
+</body>
+</html>
